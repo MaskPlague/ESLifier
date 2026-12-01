@@ -256,19 +256,19 @@ Ensure you have an active internet connection.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="636" />
-        <location filename="src\eslifier_app.py" line="631" />
-        <location filename="src\eslifier_app.py" line="620" />
+        <location filename="src\eslifier_app.py" line="637" />
+        <location filename="src\eslifier_app.py" line="632" />
+        <location filename="src\eslifier_app.py" line="621" />
         <source>ESLifier Error</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="632" />
+        <location filename="src\eslifier_app.py" line="633" />
         <source>Failed to open crash log directory, creating crash log at: </source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="637" />
+        <location filename="src\eslifier_app.py" line="638" />
         <source>Failed to create crash log, error: %1
 crash cause: %2</source>
         <translation type="unfinished" />
@@ -1759,138 +1759,138 @@ or select "Keep All" to not delete any files.</source>
 </context><context>
     <name>main_window</name>
     <message>
-        <location filename="src\eslifier_app.py" line="214" />
+        <location filename="src\eslifier_app.py" line="210" />
         <source>EXE is in a Protected Folder!</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="215" />
+        <location filename="src\eslifier_app.py" line="211" />
         <source>ESLifier is in a protected folder, please move its exe outside of any C:/User/USERNAME/ folder or program files folder.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="221" />
+        <location filename="src\eslifier_app.py" line="217" />
         <source>%0 v%1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="302" />
+        <location filename="src\eslifier_app.py" line="298" />
         <source>  Main  </source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="303" />
+        <location filename="src\eslifier_app.py" line="299" />
         <source>This is the Main Page, scan your %0 folder and select plugins to flag or compress.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="304" />
+        <location filename="src\eslifier_app.py" line="300" />
         <source>  Settings  </source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="305" />
+        <location filename="src\eslifier_app.py" line="301" />
         <source>This is the settings page. Certain settings will effect what plugins will display after scanning.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="306" />
+        <location filename="src\eslifier_app.py" line="302" />
         <source>  Help?  </source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="356" />
+        <location filename="src\eslifier_app.py" line="352" />
         <source>Invalid Folder Name</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="356" />
+        <location filename="src\eslifier_app.py" line="352" />
         <source>Enter a valid output folder name.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="375" />
+        <location filename="src\eslifier_app.py" line="371" />
         <source>The included BSArch.exe must be present in a folder
 named bsarch adjactent to ESLifier:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="382" />
+        <location filename="src\eslifier_app.py" line="378" />
         <source>Invalid Output Directory, it does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="390" />
+        <location filename="src\eslifier_app.py" line="386" />
         <source>Invalid plugins.txt, the path should be to the file not directory.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="392" />
+        <location filename="src\eslifier_app.py" line="388" />
         <source>Invalid plugins.txt, the file does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="394" />
+        <location filename="src\eslifier_app.py" line="390" />
         <source>Invalid %0 Data Directory, it does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="398" />
+        <location filename="src\eslifier_app.py" line="394" />
         <source>The Data Folder Path and the Output Folder Path must be on the same drive.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="402" />
+        <location filename="src\eslifier_app.py" line="398" />
         <source>Invalid Vortex Data Directory, it does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="405" />
+        <location filename="src\eslifier_app.py" line="401" />
         <source>Invalid Vortex Data Directory, it exists but is invalid as the folder 'state.v2' does not exist in it.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="407" />
+        <location filename="src\eslifier_app.py" line="403" />
         <source>Invalid Vortex Data Directory, it exists but is invalid as the folder '%0' does not exist in it.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="411" />
+        <location filename="src\eslifier_app.py" line="407" />
         <source>Invalid MO2 Directory, it does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="414" />
+        <location filename="src\eslifier_app.py" line="410" />
         <source>Invalid MO2 Directory, it exists but does not contain the file 'ModOrganizer.ini' in it.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="417" />
+        <location filename="src\eslifier_app.py" line="413" />
         <source>Invalid MO2 Profile, it does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="420" />
+        <location filename="src\eslifier_app.py" line="416" />
         <source>Invalid MO2 Profile, it does exist but it doesn't contain 'plugins.txt'</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="422" />
+        <location filename="src\eslifier_app.py" line="418" />
         <source>Invalid MO2 Profile, it does exist but it doesn't contain 'modlist.txt'</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="428" />
+        <location filename="src\eslifier_app.py" line="424" />
         <source>Path Validation Error</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="446" />
+        <location filename="src\eslifier_app.py" line="442" />
         <source>Help</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="448" />
+        <location filename="src\eslifier_app.py" line="444" />
         <source>Almost every element in the program has a tool tip that explains it.
 Tool tips can be seen by hovering over elements with the mouse.
 It is advised to read what everything does before doing anything.
@@ -1898,27 +1898,27 @@ It is advised to read what everything does before doing anything.
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="461" />
+        <location filename="src\eslifier_app.py" line="457" />
         <source>Missing Paths Error</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="469" />
+        <location filename="src\eslifier_app.py" line="465" />
         <source>All paths must be set to leave the settings page!</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="483" />
+        <location filename="src\eslifier_app.py" line="479" />
         <source>%0 v%1 (Mode: No Manager)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="487" />
+        <location filename="src\eslifier_app.py" line="483" />
         <source>%0 v%1 (Mode: Vortex)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="src\eslifier_app.py" line="491" />
+        <location filename="src\eslifier_app.py" line="487" />
         <source>%0 v%1 (Mode: MO2 | Instance: %2 | Profile: %3)</source>
         <translation type="unfinished" />
     </message>
@@ -2049,11 +2049,11 @@ This button needs an output made from v0.12.0+.</source>
 </context><context>
     <name>patcher_conditions</name>
     <message>
-        <location filename="src\patchers\sse_patcher_conditions.py" line="229" />
-        <location filename="src\patchers\sse_patcher_conditions.py" line="216" />
-        <location filename="src\patchers\sse_patcher_conditions.py" line="201" />
-        <location filename="src\patchers\sse_patcher_conditions.py" line="192" />
-        <location filename="src\patchers\sse_patcher_conditions.py" line="173" />
+        <location filename="src\patchers\sse_patcher_conditions.py" line="230" />
+        <location filename="src\patchers\sse_patcher_conditions.py" line="217" />
+        <location filename="src\patchers\sse_patcher_conditions.py" line="202" />
+        <location filename="src\patchers\sse_patcher_conditions.py" line="193" />
+        <location filename="src\patchers\sse_patcher_conditions.py" line="174" />
         <location filename="src\patchers\sse_patcher_conditions.py" line="65" />
         <location filename="src\patchers\fo4_patcher_conditions.py" line="36" />
         <location filename="src\patchers\fo4_patcher_conditions.py" line="30" />
