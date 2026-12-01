@@ -1,11 +1,11 @@
 {
     "SSE": {
-        "version": "1.0.4",
-        "url": "tag/v1.0.4-SSE",
+        "version": "1.0.5",
+        "url": "tag/v1.0.5-SSE",
         "changelog": [
             "",
-            "Add: Patcher for Idrinth's Dream and Patchless Integration Frameworks.",
-            "Also: I changed the tooltip for the PEX setting to be more correct."
+            "Add: Condition for OBody 5.0+'s `obody_includes` folder.",
+            "Fix: ESLifier not translating when launched via the MO2 plugin."
         ]
     },
     "FO4": {
