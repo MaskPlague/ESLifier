@@ -106,7 +106,8 @@ def patch_file_conditions(new_file_lower: str, new_file: str, basename: str, for
             patchers.json_generic_plugin_sep_formid_patcher(basename, new_file, form_id_map, encoding_method=encoding)
         elif 'skse\\dismemberingframework\\' in new_file_lower:                             # Dismembering Framework
             patchers.json_dismembering_framework_patcher(basename, new_file, form_id_map, encoding_method=encoding)
-        elif new_file_lower.endswith('obody_presetdistributionconfig.json'):                # OBody NG
+        elif ('plugins\\obody\\obody_includes\\' in new_file_lower                          # OBody NG
+              or new_file_lower.endswith('obody_presetdistributionconfig.json')):
             patchers.json_obody_patcher(basename, new_file, form_id_map, encoding_method=encoding)
         elif os.path.basename(new_file_lower).startswith('shse.'):                          # Smart Harvest
             patchers.json_smart_harvest_patcher(basename, new_file, form_id_map, encoding_method=encoding)
