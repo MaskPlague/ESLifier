@@ -196,10 +196,6 @@ class main_window(QMainWindow):
     def __init__(self):
         super().__init__()
         if getattr(sys, 'frozen', False):
-            try:
-                os.chdir(os.path.dirname(sys.executable))
-            except Exception as e:
-                raise RuntimeError(f"ESLifier cannot change working directory: {e}")
             settings_path = os.path.normpath(SETTINGS_JSON)
             if os.path.exists(settings_path):
                 with open(settings_path, 'r', encoding='utf-8') as f:
@@ -585,6 +581,11 @@ class main_window(QMainWindow):
 
 def start():
     try:
+        if getattr(sys, 'frozen', False):
+            try:
+                os.chdir(os.path.dirname(sys.executable))
+            except Exception as e:
+                raise RuntimeError(f"ESLifier cannot change working directory: {e}")
         global COLOR_MODE
         app = QApplication(sys.argv)
         app.setStyle('Fusion')
