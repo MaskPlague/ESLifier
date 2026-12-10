@@ -11,7 +11,8 @@ body:
       label: What File Does ESLifier Need to Patch?
       description: |
         What file do you need ESLifier to patch when compacting FormIDs? Also, provide a link to a mod that uses the file or a link to the possible framework mod that
-        defines the file (i.e. Spell Perk Item Distributor). Nexus Mods links are preferred.
+        defines the file (i.e. Spell Perk Item Distributor). Nexus Mods links are preferred. 
+        If the file is likely generated during runtime, please give include a copy of the file.
     validations:
       required: true
       
