@@ -6,10 +6,10 @@ try:
     from patchers import pex_patcher
 except ImportError:
     import pex_patcher
-    file = open("test.log", 'w', encoding='utf-8')
-    def printer(txt):
-        file.write(str(txt)+"\n")
-    print = printer
+    #file = open("test.log", 'w', encoding='utf-8')
+    #def printer(txt):
+    #    file.write(str(txt)+"\n")
+    #print = printer
     def write_to_file(txt):
         print(str(f"write_to_file: {str(txt)}"))
     def write_ineligible(txt):
