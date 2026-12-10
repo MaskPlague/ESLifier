@@ -1,5 +1,5 @@
 {
-    "version": 30,
+    "version": 31,
     "conditions": [
         {
             "extension": "json",
@@ -202,6 +202,13 @@
             "contains": "/Effigy/",
             "patcher": "json_generic_formid_sep_plugin",
             "separator": ":"
+        },
+        {
+            "extension": "json",
+            "contains": "/Livery/CorpseLoot/",
+            "patcher": "json_generic_recursive",
+            "fid_key": "formId",
+            "to_id_key": "hex"
         }
     ]
 }
