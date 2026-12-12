@@ -1,5 +1,5 @@
 {
-    "version": 31,
+    "version": 32,
     "conditions": [
         {
             "extension": "json",
@@ -205,7 +205,7 @@
         },
         {
             "extension": "json",
-            "contains": "/Livery/CorpseLoot/",
+            "contains": "plugins/Livery/",
             "patcher": "json_generic_recursive",
             "fid_key": "formId",
             "to_id_key": "hex"
