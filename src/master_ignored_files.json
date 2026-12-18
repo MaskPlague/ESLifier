@@ -1,5 +1,5 @@
 {
-    "version": 25,
+    "version": 26,
     "ignored_files": [
         "BFCO_FX_CheckPreAttackIsOK.pex",
         "BFCO_FX_PlayIdleListKeyE.pex",
@@ -32,7 +32,8 @@
         "Plugins/DTAC-PluginNames.txt",
         "Plugins/DialogueTagsAndColors.json",
         "interface/MetaSkillsMenu/MSMData.json",
-        "Plugins/Illuminated/Illuminated.ini"
+        "Plugins/Illuminated/Illuminated.ini",
+        "Plugins/FittingRoom/PreviewCache/manifest.json"
     ],
     "ignored_contains": [
         "SkyrimDiag_Incident_",
