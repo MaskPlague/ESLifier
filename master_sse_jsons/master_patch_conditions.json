@@ -1,5 +1,5 @@
 {
-    "version": 32,
+    "version": 33,
     "conditions": [
         {
             "extension": "json",
@@ -209,6 +209,16 @@
             "patcher": "json_generic_recursive",
             "fid_key": "formId",
             "to_id_key": "hex"
+        },
+        {
+            "extension": "json",
+            "contains": "/Plugins/Illuminated/Fading/",
+            "patcher": "json_generic_plugin_sep_formid"
+        },
+        {
+            "extension": "json",
+            "contains": "/Plugins/PNGIconInjector/",
+            "patcher": "json_generic_plugin_sep_formid"
         }
     ]
 }
