@@ -2271,7 +2271,7 @@ class form_processor():
                 offsets_list.append(offset + 6)
             elif field in special_form_fields:
                 if field == b'CTDA':
-                    offsets_list.extend(form_processor.ctda_reader(offset, form))
+                    offsets_list.extend(form_processor.ctda_reader(form, offset))
 
             offset += field_size + 6
         return [i, bytearray(form), offsets_list]
