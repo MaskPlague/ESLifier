@@ -27,7 +27,7 @@ from scanners.scanner_mo2 import MO2
 if GAME_MODE == "SSE":
     CURRENT_VERSION = '1.0.5'
 elif GAME_MODE == "FO4":
-    CURRENT_VERSION = '0.0.3'
+    CURRENT_VERSION = '0.0.4'
 MAJOR, MINOR, PATCH = [int(x, 10) for x in CURRENT_VERSION.split('.')] 
 VERSION_TUPLE = (MAJOR, MINOR, PATCH)
 
