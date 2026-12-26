@@ -367,6 +367,7 @@ class CFIDs():
             elif (master_basename_lower in file_lower and 
                   ('facegeom' in file_lower or 'voice' in file_lower
                     or 'facetint' in file_lower or 'facecustomization' in file_lower
+                    #or '\\vis\\' in file_lower
                     or file_is_luma)):
                 files_to_rename.append(file)
             elif file_is_luma:
@@ -917,11 +918,12 @@ class CFIDs():
 
         threads: list[threading.Thread] = []
         insert_counter = 3
+        is_sse_mode = GAME_MODE == "SSE"
         for dependent in dependents:
             new_file, rel_path = self.copy_file_to_output(dependent)
             basename: str = os.path.basename(new_file)
             basename_lower = basename.lower()
-            dependent_seq = _global.mods_with_seq.get(basename_lower)
+            dependent_seq = _global.mods_with_seq.get(basename_lower) if is_sse_mode else None
             if dependent_seq:
                 new_seq_file, rel_path_seq = self.copy_file_to_output(dependent_seq)
             else:
