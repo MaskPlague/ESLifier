@@ -15,7 +15,7 @@
             "",
             "Fix: Missing pex flag offset for varibles in FO4 scripts.",
             "Fix: Disable dependent SEQ Patching, leftover from SSE conversion",
-            "Change: Exclude PreCombine/PreVis from file scanning as we currently don't support patching mods with PreCombine/PreVis (might in the future).",
+            "Change: Exclude PreCombine/PreVis from file scanning as we currently don't support patching PreCombine/PreVis (might in the future).",
             "Change: Exclude map.json, merge.json, and fidCache.json zMerge(?) files from scanning/patching.",
             "Change: Hide the SEQ filter setting, leftover from SSE conversion."
         ]
