@@ -248,6 +248,7 @@ def pex_patcher_for_debug(basename: str, new_file: str, form_id_map: dict,
     records = []
     strings = []
     data = bytearray()
+    is_little_endian = endian == 'little'
 
     def dbg(msg):
         if debug:
@@ -415,7 +416,7 @@ def pex_patcher_for_debug(basename: str, new_file: str, form_id_map: dict,
             for _i in range(func_count):
                 offset += 7                             # object, state, function, type
                 offset += 2 + 2 * u16(offset)           # instruction count + line numbers
-            if endian == 'little':                      # FO4: property groups, struct orders
+            if is_little_endian:                        # FO4: property groups, struct orders
                 groupCount = u16(offset)
                 offset += 2
                 for _i in range(groupCount):
@@ -441,13 +442,13 @@ def pex_patcher_for_debug(basename: str, new_file: str, form_id_map: dict,
             parentName = strings[u16(offset)]
             offset += 2                                 # parent class
             offset += 2                                 # doc string
-            if endian == 'little':
+            if is_little_endian:
                 offset += 1                             # const flag
             offset += 4                                 # user flags
             offset += 2                                 # auto state name
             dbg(f"\nobject {nm(objName)} extends {nm(parentName)}")
 
-            if endian == 'little':                      # FO4 structs
+            if is_little_endian:                        # FO4 structs
                 structCount = u16(offset)
                 offset += 2
                 for _j in range(structCount):
@@ -464,6 +465,8 @@ def pex_patcher_for_debug(basename: str, new_file: str, form_id_map: dict,
             for _j in range(numVariables):
                 offset += 8                             # name, type, user flags
                 offset, _v = read_var(offset)
+                if is_little_endian:                    # FO4 Const flag
+                    offset += 1
 
             numProperties = u16(offset)
             offset += 2
