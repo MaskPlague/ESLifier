@@ -106,7 +106,9 @@ class scanner():
                 '\\console_cheatsheet.json'
                 )]
         elif is_fo4_mode:
-            exclude_endswith = []
+            exclude_endswith = [item.lower() for item in (
+                '\\merge.json', '\\map.json', '\\fidcache.json' #zMerge?
+            )]
             
         exclude_endswith.extend([os.path.normpath(item).lower() for item in master_ignored_file_data.get("ignored_endswith", [])])
         scanner.exclude_endswith = tuple(exclude_endswith)
@@ -404,15 +406,15 @@ class scanner():
                             local_dict[plugin].add(file)
                     except:
                         pass
-                elif '\\precombined\\' in file_lower: # FO4 precombined meshes.
-                    marker_index = file_lower.find('\\precombined\\')
-                    start_pos = marker_index + 13 #13 is len('\\precombined\\'), len('\\') is 1
-                    try:
-                        plugin = file_lower[start_pos:file_lower.index(os_sep, start_pos)]
-                        if plugin.endswith(('.esp', '.esm', '.esl')):
-                            local_dict[plugin].add(file)
-                    except:
-                        pass
+                #elif '\\precombined\\' in file_lower: # FO4 precombined meshes.
+                #    marker_index = file_lower.find('\\precombined\\')
+                #    start_pos = marker_index + 13 #13 is len('\\precombined\\'), len('\\') is 1
+                #    try:
+                #        plugin = file_lower[start_pos:file_lower.index(os_sep, start_pos)]
+                #        if plugin.endswith(('.esp', '.esm', '.esl')):
+                #            local_dict[plugin].add(file)
+                #    except:
+                #        pass
             elif file_lower.endswith('.dds') and '.es' in file_lower:
                 if  '\\facetint\\' in file_lower:
                     marker_index = file_lower.find('\\facetint\\')
@@ -441,15 +443,15 @@ class scanner():
                         local_dict[plugin].add(file)
                 except:
                     pass
-            elif file_lower.endswith('.uvd') and '\\vis\\' in file_lower and '.es' in file_lower:
-                marker_index = file_lower.find('\\vis\\')
-                start_pos = marker_index + 5 #5 is len('\\vis\\'), len('\\') is 1
-                try:
-                    plugin = file_lower[start_pos:file_lower.index(os_sep, start_pos)]
-                    if plugin.endswith(('.esp', '.esm', '.esl')):
-                        local_dict[plugin].add(file)
-                except:
-                    pass
+            #elif file_lower.endswith('.uvd') and '\\vis\\' in file_lower and '.es' in file_lower:
+            #    marker_index = file_lower.find('\\vis\\')
+            #    start_pos = marker_index + 5 #5 is len('\\vis\\'), len('\\') is 1
+            #    try:
+            #        plugin = file_lower[start_pos:file_lower.index(os_sep, start_pos)]
+            #        if plugin.endswith(('.esp', '.esm', '.esl')):
+            #            local_dict[plugin].add(file)
+            #    except:
+            #        pass
             elif (scanner.all_patcher_experimental 
                   and not file_lower.endswith(
                       ('.psc', '.tri', '.nif', '.dds', '.osd', '.osp', '.hkx', '.pdb', '.dll', '.esp', '.esl', '.esm',
@@ -808,23 +810,23 @@ class scanner():
                                     if plugin.endswith(('.esp', '.esl', '.esm')):
                                         plugins.add(plugin)
 
-                                elif 'meshes\\precombined\\' in name:
-                                    #19 == len('meshes\\precombined\\')
-                                    end_pos = name.find(os_sep, 19)
-                                    if end_pos == -1:
-                                        end_pos = len(name)
-                                    plugin = name[19:end_pos]
-                                    if plugin.endswith(('.esp', '.esl', '.esm')):
-                                        plugins.add(plugin)
+                                #elif 'meshes\\precombined\\' in name:
+                                #    #19 == len('meshes\\precombined\\')
+                                #    end_pos = name.find(os_sep, 19)
+                                #    if end_pos == -1:
+                                #        end_pos = len(name)
+                                #    plugin = name[19:end_pos]
+                                #    if plugin.endswith(('.esp', '.esl', '.esm')):
+                                #        plugins.add(plugin)
 
-                                elif name.endswith('.uvd') and 'vis\\' in name:
-                                    #4 == len('vis\\')
-                                    end_pos = name.find(os_sep, 4)
-                                    if end_pos == -1:
-                                        end_pos = len(name)
-                                    plugin = name[4:end_pos]
-                                    if plugin.endswith(('.esp', '.esl', '.esm')):
-                                        plugins.add(plugin)
+                                #elif name.endswith('.uvd') and 'vis\\' in name:
+                                #    #4 == len('vis\\')
+                                #    end_pos = name.find(os_sep, 4)
+                                #    if end_pos == -1:
+                                #        end_pos = len(name)
+                                #    plugin = name[4:end_pos]
+                                #    if plugin.endswith(('.esp', '.esl', '.esm')):
+                                #        plugins.add(plugin)
 
                             time = timeit.default_timer() - start_time
                             offset += name_length + 2
