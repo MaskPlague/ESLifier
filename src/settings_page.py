@@ -228,7 +228,8 @@ class settings(QWidget):
             self.tr("Hide plugins that have SEQ files"),
             self.tr("Hide plugins that have SEQ files as ESL flagging it may cause dialogue for it to not work until you save and reload in game."),
             "filter_seq",
-            default=False
+            default=False,
+            game_modes=("SSE")
         )
         self.enable_pex_filter_widget, self.enable_pex_filter_toggle = self.create_toggle_widget(
             self.tr("Hide plugins that have PEX files with GetModByName"),
