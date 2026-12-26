@@ -1,6 +1,8 @@
 {
-    "version": 0,
-    "ignored_files": [],
+    "version": 1,
+    "ignored_files": [
+        "TERM_CompJennyTerminalMenuB__01137D73.pex"
+    ],
     "ignored_endswith": [],
     "ignored_contains": []
 }
