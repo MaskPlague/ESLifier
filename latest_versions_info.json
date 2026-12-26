@@ -9,10 +9,15 @@
         ]
     },
     "FO4": {
-        "version": "0.0.4",
-        "url": "tag/v0.0.4-FO4",
+        "version": "0.0.5",
+        "url": "tag/v0.0.5-FO4",
         "changelog": [
-            "Fix: Incorrect argument order for the CTDA field parser in the SMQN record parser (fixes a compacting error for mods with SMQN records)."
+            "",
+            "Fix: Missing pex flag offset for varibles in FO4 scripts.",
+            "Fix: Disable dependent SEQ Patching, leftover from SSE conversion",
+            "Change: Exclude PreCombine/PreVis from file scanning as we currently don't support patching mods with PreCombine/PreVis (might in the future).",
+            "Change: Exclude map.json, merge.json, and fidCache.json zMerge(?) files from scanning/patching.",
+            "Change: Hide the SEQ filter setting, leftover from SSE conversion."
         ]
     }
 }
