@@ -1,23 +1,16 @@
 {
     "SSE": {
-        "version": "1.0.5",
-        "url": "tag/v1.0.5-SSE",
+        "version": "1.0.6",
+        "url": "tag/v1.0.6-SSE%2Bv0.0.6-FO4",
         "changelog": [
-            "",
-            "Add: Condition for OBody 5.0+'s `obody_includes` folder.",
-            "Fix: ESLifier not translating when launched via the MO2 plugin."
+            "Fix: Patch New button not correctly grabbing and patching changed non-compacted ESL flagged plugins."
         ]
     },
     "FO4": {
-        "version": "0.0.5",
-        "url": "tag/v0.0.5-FO4",
+        "version": "0.0.6",
+        "url": "tag/v1.0.6-SSE%2Bv0.0.6-FO4",
         "changelog": [
-            "",
-            "Fix: Missing pex flag offset for varibles in FO4 scripts.",
-            "Fix: Disable dependent SEQ Patching, leftover from SSE conversion",
-            "Change: Exclude PreCombine/PreVis from file scanning as we currently don't support patching PreCombine/PreVis (might in the future).",
-            "Change: Exclude map.json, merge.json, and fidCache.json zMerge(?) files from scanning/patching.",
-            "Change: Hide the SEQ filter setting, leftover from SSE conversion."
+            "Fix: Patch New button not correctly grabbing and patching changed non-compacted ESL flagged plugins."
         ]
     }
 }
