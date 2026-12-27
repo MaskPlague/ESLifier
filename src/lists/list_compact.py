@@ -471,10 +471,12 @@ class list_compactable(list_parent_class):
                     if any_not_found:
                         text += not_found_text
 
+                    show_warning = any_missing or any_not_found or any_not_found
                     text += "\n"
                     text += self.tr("Plugins that cannot be re-compacted can have adverse effects on ongoing saves. Please be careful.")
                     write_to_file(text)
-                    QMessageBox.warning(None, self.tr("Warning"), text, QMessageBox.StandardButton.Ok)
+                    if show_warning:
+                        QMessageBox.warning(None, self.tr("Warning"), text, QMessageBox.StandardButton.Ok)
                 elif diff:
                     text = self.tr("Could not select the following files either due to filters, the files not existing, or the file is already compacted:") +"\n"
                     for mod in diff:

@@ -20,7 +20,7 @@ from patchers.file_defined_patcher_conditions import user_and_master_conditions_
 from data_holder import (_global, ESLIFIER_PNG_ICON_PATH, VORTEX_GAME_NAME, COMPACTED_AND_PATCHED_JSON, ESL_FLAGGED_JSON,
                          FILE_MASTERS_JSON, MASTER_BYTE_DATA_JSON, ORIGINAL_FILES_JSON, WINNING_FILE_HISTORY_DICT_JSON,
                          WINNING_FILES_DICT_JSON, PREVIOUSLY_COMPACTED_JSON, DEPENDENCY_DICTIONARY_JSON, DLL_DICT_JSON, 
-                         ESLIFIER_DATA_FOLDER)
+                         ESLIFIER_DATA_FOLDER, PREVIOUSLY_ESL_FLAGGED_JSON)
 from scanners.vortex_database_reader import VortexDBParser
 from log_stream import (clear_and_close_log, clear_and_leave_log_open, write_error, write_normal, write_patching,
                         write_to_file)
@@ -100,7 +100,7 @@ class patch_new():
         #self.scanner_worker.failed_signal.connect(self.patch_new_scan_thread.quit)
         self.patch_new_scan_thread.start()
 
-    def create_delete_message(self, text, files_to_delete, winning_file_history_dict, only_remove, compacted_and_patched):
+    def create_delete_message(self, text, files_to_delete, winning_file_history_dict, only_remove, compacted_and_patched, esl_flagged):
         self.delete_message = QMessageBox()
         self.delete_message.setWindowTitle(QCoreApplication.translate("patch_new", 'Delete %1 files?').replace("%1", str(len(files_to_delete))))
         self.delete_message.setText(text)
@@ -108,7 +108,7 @@ class patch_new():
         self.delete_message.addButton(QMessageBox.StandardButton.Ok)
         def accept():
             self.delete_message.hide()
-            self.scanner_worker.delete_confirmed_signal.emit(files_to_delete, winning_file_history_dict, only_remove, compacted_and_patched)
+            self.scanner_worker.delete_confirmed_signal.emit(files_to_delete, winning_file_history_dict, only_remove, compacted_and_patched, esl_flagged)
             return
         def reject():
             self.delete_message.hide()
@@ -208,10 +208,10 @@ class patch_new():
 
 class PatchNewScannerWorker(QObject):
     finished_signal = pyqtSignal(list, dict, dict, int, int, list)
-    delete_confirmation_signal = pyqtSignal(str, list, dict, bool, dict)
+    delete_confirmation_signal = pyqtSignal(str, list, dict, bool, dict, list)
     #failed_signal = pyqtSignal()
     rescan_signal = pyqtSignal(bool)
-    delete_confirmed_signal = pyqtSignal(list, dict, bool, dict)
+    delete_confirmed_signal = pyqtSignal(list, dict, bool, dict, list)
     new_files_requested_signal = pyqtSignal()
     def __init__(self, main_parent):
         super().__init__()
@@ -237,8 +237,10 @@ class PatchNewScannerWorker(QObject):
                 compacted_and_patched: dict[str, set[str]] = {}
             if os.path.exists(ESL_FLAGGED_JSON):
                 with open(ESL_FLAGGED_JSON, 'r', encoding='utf-8') as f:
-                    esl_flagged_lowered_set: set[str] = set(flagged.lower() for flagged in json.load(f))
+                    esl_flagged = json.load(f)
+                    esl_flagged_lowered_set: set[str] = set(flagged.lower() for flagged in esl_flagged)
             else:
+                esl_flagged = []
                 esl_flagged_lowered_set: set[str] = set()
             with open(FILE_MASTERS_JSON, 'r', encoding='utf-8') as f:
                 file_masters: dict[str, list[str]] = json.load(f)
@@ -297,10 +299,17 @@ class PatchNewScannerWorker(QObject):
                     rel_path = _global.get_rel_path(dep)
                     if rel_path.lower() not in actual_cases_output_files:
                         actual_cases_output_files[rel_path.lower()] = os.path.join(self.output_path, rel_path)
+
+            for flagged in esl_flagged:
+                if flagged.lower() not in actual_cases_output_files:
+                    actual_cases_output_files[flagged.lower()] = os.path.join(self.output_path, flagged)
         
         with open(PREVIOUSLY_COMPACTED_JSON, 'w', encoding='utf-8') as f:
             previously_compacted = [key for key in compacted_and_patched.keys()]
             json.dump(previously_compacted, f, ensure_ascii=False, indent=4)
+
+        with open(PREVIOUSLY_ESL_FLAGGED_JSON, 'w', encoding='utf-8') as f:
+            json.dump(esl_flagged, f, ensure_ascii=False, indent=4)
 
         files_to_remove = set()
         temp_list: list[tuple[str, str, str]] = self.conflict_changes.copy()
@@ -310,6 +319,7 @@ class PatchNewScannerWorker(QObject):
                 if rel_path not in temp_rel_paths:
                     temp_rel_paths.add(rel_path)
                     temp_list.append((rel_path.lower(), full_path, 'h'))
+            
         only_remove = True
         if len(temp_list) > 0:
             for rel_path, full_path, source in temp_list:
@@ -355,17 +365,20 @@ class PatchNewScannerWorker(QObject):
                     if output_cased != None and output_cased not in files_to_remove:
                         files_to_remove.add(output_cased)
                         added_to_list = True
+                        only_remove = False
+                    esl_flagged.remove(os.path.basename(output_cased))
                 
                 if not added_to_list and is_within(full_path, self.output_path):
                     files_to_remove.add(full_path)
         if len(files_to_remove) > 0:
             clear_and_leave_log_open()
-            self.delete_and_patch_changed(files_to_remove, only_remove, winning_file_history_dict, compacted_and_patched)
+            self.delete_and_patch_changed(files_to_remove, only_remove, winning_file_history_dict, compacted_and_patched, esl_flagged)
         else:
             self.detect_new_files()
     
     def delete_and_patch_changed(self, files_to_remove: list[str], only_remove: bool,
-                                  winning_file_history_dict: dict[str, list[str]], compacted_and_patched: dict[str,set[str]]):
+                                  winning_file_history_dict: dict[str, list[str]], compacted_and_patched: dict[str,set[str]],
+                                  esl_flagged: list[str]):
         write_normal(self.tr("Confirming files that need deleting..."))
         counter = 0
         plugins_to_delete = []
@@ -401,15 +414,18 @@ class PatchNewScannerWorker(QObject):
                         break
                 if number_of_plugins_to_delete > 10:
                     text += '\n' + self.tr('and %1 more...').replace("%1", str(number_of_plugins_to_delete - count))
-            self.delete_confirmation_signal.emit(text, files_that_exist_to_delete, winning_file_history_dict, only_remove, compacted_and_patched)
+            self.delete_confirmation_signal.emit(text, files_that_exist_to_delete, winning_file_history_dict, only_remove, compacted_and_patched, esl_flagged)
         else:
-            self.delete_files(files_that_exist_to_delete, winning_file_history_dict, only_remove, compacted_and_patched)
+            self.delete_files(files_that_exist_to_delete, winning_file_history_dict, only_remove, compacted_and_patched, esl_flagged)
 
     #@report_failures
-    def delete_files(self, files_to_remove: list[str], winning_file_history_dict: dict[str, list[str]], only_remove: bool, compacted_and_patched: dict[str,set[str]]):
+    def delete_files(self, files_to_remove: list[str], winning_file_history_dict: dict[str, list[str]], only_remove: bool, 
+                     compacted_and_patched: dict[str,set[str]], esl_flagged: list[str]):
         with open(COMPACTED_AND_PATCHED_JSON, 'w', encoding='utf-8') as f:
             dumpable_compacted_and_patched = {k:list(v) for k, v in compacted_and_patched.items()}
             json.dump(dumpable_compacted_and_patched, f, ensure_ascii=False, indent=4)
+        with open(ESL_FLAGGED_JSON, 'w', encoding='utf-8') as f:
+            json.dump(esl_flagged, f, ensure_ascii=False, indent=4)
         with open(ORIGINAL_FILES_JSON, 'r', encoding='utf-8') as f:
             original_files: dict[str, list[str]] = json.load(f)
         deleted_count = 0
